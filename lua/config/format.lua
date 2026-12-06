@@ -11,7 +11,7 @@ local prettier_ft = {
   markdown = true,
 }
 
--- Projektets egen prettier går före Masons, så versionen stämmer med CI.
+-- The project's own prettier wins over Mason's, so the version matches CI.
 local function prettier_cmd(buf)
   local root = vim.fs.root(buf, { "package.json" })
   local local_bin = root and vim.fs.joinpath(root, "node_modules", ".bin", "prettier")
@@ -24,7 +24,7 @@ end
 local function prettier(buf)
   local cmd = prettier_cmd(buf)
   if not cmd then
-    vim.notify("prettier hittades inte", vim.log.levels.WARN)
+    vim.notify("prettier not found", vim.log.levels.WARN)
     return
   end
   local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
@@ -53,4 +53,4 @@ local function format()
   end
 end
 
-vim.keymap.set({ "n", "x" }, "<leader>cf", format, { desc = "Formatera" })
+vim.keymap.set({ "n", "x" }, "<leader>cf", format, { desc = "Format" })

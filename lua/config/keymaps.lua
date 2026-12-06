@@ -1,12 +1,12 @@
 local map = vim.keymap.set
 
--- ö/ä används inte i normal-läge. De tar över [ och ], som bara finns på symbol-lagret.
--- Fungerar med alla [x/]x-par: öd/äd diagnostik, öq/äq quickfix, öb/äb buffertar osv.
+-- ö/ä do nothing in normal mode. They take over [ and ], which only exist on the symbol layer.
+-- Works with every [x/]x pair: öd/äd diagnostics, öq/äq quickfix, öb/äb buffers etc.
 map({ "n", "x", "o" }, "ö", "[", { remap = true })
 map({ "n", "x", "o" }, "ä", "]", { remap = true })
 map({ "n", "x", "o" }, "Ö", "{")
 map({ "n", "x", "o" }, "Ä", "}")
--- ` och ^ är dödtangenter på svenskt layout.
+-- ` and ^ are dead keys on the Swedish layout.
 map({ "n", "x", "o" }, "å", "`")
 map({ "n", "x", "o" }, "Å", "^")
 
@@ -22,6 +22,6 @@ map("n", "<C-l>", "<C-w>l")
 map("x", "<", "<gv")
 map("x", ">", ">gv")
 
-map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Diagnostik under markören" })
+map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Diagnostic under cursor" })
 
 map("t", "<Esc><Esc>", [[<C-\><C-n>]])

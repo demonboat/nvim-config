@@ -32,7 +32,7 @@ local function read_version(jdk)
   return major, v
 end
 
--- En JDK per major-version, den nyaste vinner.
+-- One JDK per major version, the newest wins.
 local function find_jdks()
   local found = {}
   for _, pattern in ipairs(jdk_globs) do
@@ -69,7 +69,7 @@ local function runtimes(jdks)
   return list
 end
 
--- jdtls kräver Java 21+ för att köra.
+-- jdtls needs Java 21+ to run.
 local jdks
 
 function M.java_bin()
@@ -118,7 +118,7 @@ end
 function M.start()
   local launcher = vim.fn.glob(mason("jdtls/plugins/org.eclipse.equinox.launcher_*.jar"), true, true)[1]
   if not launcher then
-    vim.notify("jdtls är inte installerad än (:Mason)", vim.log.levels.WARN)
+    vim.notify("jdtls is not installed yet (:Mason)", vim.log.levels.WARN)
     return
   end
 
@@ -205,14 +205,14 @@ function M.start()
   local map = function(mode, lhs, rhs, desc)
     vim.keymap.set(mode, lhs, rhs, { buffer = true, desc = desc })
   end
-  map("n", "<leader>jo", jdtls.organize_imports, "Organisera imports")
-  map({ "n", "x" }, "<leader>jv", jdtls.extract_variable, "Extrahera variabel")
-  map({ "n", "x" }, "<leader>jc", jdtls.extract_constant, "Extrahera konstant")
+  map("n", "<leader>jo", jdtls.organize_imports, "Organize imports")
+  map({ "n", "x" }, "<leader>jv", jdtls.extract_variable, "Extract variable")
+  map({ "n", "x" }, "<leader>jc", jdtls.extract_constant, "Extract constant")
   map("x", "<leader>jm", function()
     jdtls.extract_method(true)
-  end, "Extrahera metod")
-  map("n", "<leader>jt", jdtls.test_class, "Testa klassen")
-  map("n", "<leader>jn", jdtls.test_nearest_method, "Testa närmaste metod")
+  end, "Extract method")
+  map("n", "<leader>jt", jdtls.test_class, "Test class")
+  map("n", "<leader>jn", jdtls.test_nearest_method, "Test nearest method")
 end
 
 return M
