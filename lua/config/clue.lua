@@ -1,4 +1,3 @@
--- Loaded last so every mapping already exists
 local clue = require("mini.clue")
 
 clue.setup({
