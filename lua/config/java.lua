@@ -205,7 +205,6 @@ function M.start()
   local map = function(mode, lhs, rhs, desc)
     vim.keymap.set(mode, lhs, rhs, { buffer = true, desc = desc })
   end
-  map("n", "<leader>jo", jdtls.organize_imports, "Organize imports")
   map({ "n", "x" }, "<leader>jv", jdtls.extract_variable, "Extract variable")
   map({ "n", "x" }, "<leader>jc", jdtls.extract_constant, "Extract constant")
   map("x", "<leader>jm", function()
