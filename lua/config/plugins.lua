@@ -17,6 +17,7 @@ vim.pack.add({
   gh("mfussenegger/nvim-dap"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("nvim-mini/mini.pick"),
+  gh("nvim-mini/mini.files"),
 })
 
 require("mason").setup()
@@ -107,3 +108,21 @@ map("n", "<leader>/", pick.builtin.grep_live, { desc = "Sök i projektet" })
 map("n", "<leader>b", pick.builtin.buffers, { desc = "Buffertar" })
 map("n", "<leader>h", pick.builtin.help, { desc = "Hjälp" })
 map("n", "<leader>r", pick.builtin.resume, { desc = "Senaste sökningen" })
+
+-- Filträd ---------------------------------------------------------------------
+
+local files = require("mini.files")
+files.setup({
+  mappings = {
+    go_in_plus = "<CR>",
+  },
+  windows = { preview = true, width_preview = 50 },
+})
+
+map("n", "-", function()
+  local path = vim.api.nvim_buf_get_name(0)
+  files.open(vim.uv.fs_stat(path) and path or nil)
+end, { desc = "Filträd vid aktuell fil" })
+map("n", "<leader>-", function()
+  files.open(vim.fn.getcwd())
+end, { desc = "Filträd i projektroten" })

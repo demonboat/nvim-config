@@ -20,6 +20,9 @@ Första starten installerar plugins via `vim.pack`, sedan språkservrar och verk
 | nvim-dap | Debug och tester |
 | nvim-treesitter | Installerar parsers |
 | mini.pick | Sök filer och text |
+| mini.files | Filträd |
+
+I filträdet: `j`/`k` upp/ner, `l` in i mapp, `Enter` öppna fil och stäng, `h` ut en nivå, `q` stäng. Skapa, byt namn och ta bort genom att redigera raderna som text, och spara med `=`. `g?` visar alla tangenter.
 
 Uppdatera med `:lua vim.pack.update()`.
 
@@ -40,6 +43,7 @@ Leader är Space. Standard-Vim är orört.
 | `ö` / `ä` | `[` / `]`, t.ex. `öd` `äd` diagnostik, `öq` `äq` quickfix |
 | `Ö` / `Ä` | `{` / `}` |
 | `å` / `Å` | `` ` `` / `^` |
+| `-` / `<leader>-` | Filträd vid aktuell fil / i projektroten |
 | `<leader>f` `/` `b` `h` `r` | Filer, sök, buffertar, hjälp, senaste sökning |
 | `gd` `gD` | Definition, deklaration |
 | `K` `grn` `gra` `grr` `gri` `gO` | Inbyggt: hover, byt namn, code action, referenser, implementation, symboler |
