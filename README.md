@@ -10,6 +10,57 @@ git clone https://github.com/demonboat/nvim-config ~/.config/nvim
 
 The first start installs plugins via `vim.pack`, then language servers and tools via Mason, and finally treesitter parsers. Restart once Mason is done (`:Mason` shows status).
 
+## Layout
+
+One file per feature, loaded in order from `init.lua`. Removing a feature means deleting its `require` line and its file.
+
+| File | Does |
+|---|---|
+| `lua/config/options.lua` | Editor options |
+| `lua/config/keymaps.lua` | General keys, including ö/ä/å |
+| `lua/config/plugins.lua` | Every plugin, in one list |
+| `lua/config/mason.lua` | Language servers and tools to install |
+| `lua/config/theme.lua` | Theme and light/dark toggle |
+| `lua/config/treesitter.lua` | Parsers and highlighting |
+| `lua/config/lsp.lua` | Language servers, completion, LSP keys |
+| `lua/config/java.lua` + `ftplugin/java.lua` | jdtls, JDK discovery, Java keys |
+| `lua/config/spring.lua` | Spring Boot |
+| `lua/config/git.lua` | Sign column changes and diff views |
+| `lua/config/picker.lua` | Find files, text, symbols |
+| `lua/config/explorer.lua` | File explorer |
+| `lua/config/claude.lua` | Claude Code |
+| `lua/config/dap.lua` | Debugging |
+| `lua/config/format.lua` | Formatting |
+| `lua/config/gradle.lua` | `:Gradle` and Gradle keys |
+| `lua/config/checkstyle.lua` | Checkstyle diagnostics |
+| `lua/config/statusline.lua` | Statusline |
+| `lua/config/clue.lua` | Key hints, loaded last |
+
+Common changes:
+
+- New plugin: add it to `plugins.lua`, configure it in its own file, `require` that file in `init.lua`.
+- New language server: add the Mason package to `mason.lua` and the server name to `vim.lsp.enable` in `lsp.lua`.
+- New key: put it in the file of the feature it belongs to, with a `desc` so it shows up in the key hints.
+
+## Keeping it working
+
+Plugin versions are pinned in `nvim-pack-lock.json`, so a fresh install gets exactly the same code. Nothing updates by itself. Update on purpose with `:lua vim.pack.update()`, try it, and commit the lockfile if it works. If an update breaks something, `git checkout nvim-pack-lock.json` and restart.
+
+Everything else uses Neovim's built-in APIs (`vim.pack`, `vim.lsp.config`, `vim.lsp.enable`, `vim.lsp.completion`) rather than plugin frameworks.
+
+## Speed
+
+Heavy parts load only when used: the picker, file explorer, debugger and Claude on their first key press, jdtls and Spring Boot after a Java file is shown, and Mason's install check after startup. Treesitter is used for highlighting, and regex syntax only loads for filetypes without a parser.
+
+Measure with:
+
+```sh
+scripts/bench.sh              # empty start
+scripts/bench.sh Foo.java 20  # opening a file, 20 runs
+```
+
+It prints the median startup time and the slowest steps. For reference: about 18 ms for an empty start and 30 ms for a Java file, against about 5 ms for `nvim --clean`.
+
 ## Plugins
 
 | Plugin | Why |
