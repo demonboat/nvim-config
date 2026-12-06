@@ -23,6 +23,7 @@ One file per feature, loaded in order from `init.lua`. Removing a feature means 
 | `lua/config/theme.lua` | Theme and light/dark toggle |
 | `lua/config/treesitter.lua` | Parsers and highlighting |
 | `lua/config/lsp.lua` | Language servers, completion, LSP keys |
+| `lua/config/hover.lua` | Hover docs under the mouse, optionally under the cursor |
 | `lua/config/java.lua` + `ftplugin/java.lua` | jdtls, JDK discovery, Java keys |
 | `lua/config/spring.lua` | Spring Boot |
 | `lua/config/git.lua` | Sign column changes and diff views |
@@ -115,6 +116,7 @@ Leader is Space. Stock Vim is untouched.
 | `<leader>f` `/` `b` `h` `r` | Files, search, buffers, help, resume last search |
 | `<leader>s` `o` `R` | Project symbols, file symbols, references |
 | `gd` `gD` | Definition, declaration |
+| Mouse | Rest on a symbol for hover docs, like IntelliJ and VS Code |
 | `K` `grn` `gra` `grr` `gri` `gO` | Built in: hover, rename, code action, references, implementation, symbols |
 | `<leader>cf` | Format (prettier for web files, otherwise LSP) |
 | `<leader>e` `<leader>x` | Diagnostic under cursor, project diagnostics |
@@ -132,6 +134,7 @@ Leader is Space. Stock Vim is untouched.
 | `<leader>aa` `ad` | Accept/reject Claude's change |
 | `<leader>gr` `gb` `gt` | Gradle bootRun, build, test (`:Gradle <task>` for the rest) |
 | `<leader>ut` | Toggle light/dark theme |
+| `<leader>uh` | Toggle hover docs when the cursor rests (off by default) |
 
 ## Moonlander
 
