@@ -21,6 +21,10 @@ Första starten installerar plugins via `vim.pack`, sedan språkservrar och verk
 | nvim-treesitter | Installerar parsers |
 | mini.pick | Sök filer och text |
 | mini.files | Filträd |
+| mini.extra | LSP-symboler, referenser och diagnostik i pickern |
+| mini.diff | Git-ändringar i kanten |
+| mini.clue | Visar vilka tangenter som följer efter t.ex. Space |
+| spring-boot.nvim | Spring Boot: autocomplete i application.yml/.properties, beans och endpoints |
 | codediff.nvim | Diffar i VSCode-stil, ärver färgerna från temat |
 | claudecode.nvim | Claude Code i Neovim: ser markeringar och öppna filer, visar ändringar som diffar |
 | nightfox.nvim | Tema: dayfox (ljust) och nightfox (mörkt), växla med `<leader>ut` |
@@ -37,6 +41,10 @@ JDK:er hittas automatiskt i SDKMAN, mise, asdf, `~/.jdks`, `/usr/lib/jvm` och ma
 
 Formatering använder `java-style/eclipse-formatter.xml` (profil `m3-java-formatter`).
 
+Checkstyle körs när en Java-fil öppnas eller sparas och visas som diagnostik. Projektets `config/checkstyle/checkstyle.xml` används om den finns, annars `java-style/checkstyle.xml`.
+
+Spring Boot-servern startar bara i projekt som har Spring Boot i bygget.
+
 Debugga en Spring Boot-app: `./gradlew bootRun --debug-jvm`, sedan `<leader>dc` och välj Attach. `<leader>dc` listar också main-klasser som kan startas direkt.
 
 ## Tangenter
@@ -50,15 +58,18 @@ Leader är Space. Standard-Vim är orört.
 | `å` / `Å` | `` ` `` / `^` |
 | `-` / `<leader>-` | Filträd vid aktuell fil / i projektroten |
 | `<leader>f` `/` `b` `h` `r` | Filer, sök, buffertar, hjälp, senaste sökning |
+| `<leader>s` `o` `R` | Symboler i projektet, symboler i filen, referenser |
 | `gd` `gD` | Definition, deklaration |
 | `K` `grn` `gra` `grr` `gri` `gO` | Inbyggt: hover, byt namn, code action, referenser, implementation, symboler |
 | `<leader>cf` | Formatera (prettier för webb, annars LSP) |
-| `<leader>e` `<leader>x` | Diagnostik under markören, alla i quickfix |
+| `<leader>e` `<leader>x` | Diagnostik under markören, alla i projektet |
 | `<leader>jo` `jv` `jc` `jm` | Organisera imports, extrahera variabel/konstant/metod |
 | `<leader>jt` `jn` | Testa klass, testa närmaste metod |
 | `<leader>db` `dc` `do` `di` `du` | Brytpunkt, starta/fortsätt, steg över/in/ut |
 | `<leader>dk` `ds` `dr` `dq` | Värde, variabler, REPL, avsluta |
 | `<leader>vv` `vs` `vm` | Diff: ändringar, stage:ade, mot main (`:CodeDiff <rev>` för resten) |
+| `öh` `äh` / `gh` `gH` | Förra/nästa ändring / stage:a, ångra ändring (`gh` funkar även som textobjekt) |
+| `<leader>vo` | Visa ändringar inline |
 | `<leader>vh` | Historik för filen, eller för markerade rader i visual |
 | `<leader>ac` `af` | Claude av/på, fokusera |
 | `<leader>ar` `aC` | Återuppta session, fortsätt senaste |

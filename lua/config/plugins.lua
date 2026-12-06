@@ -18,6 +18,10 @@ vim.pack.add({
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("nvim-mini/mini.pick"),
   gh("nvim-mini/mini.files"),
+  gh("nvim-mini/mini.extra"),
+  gh("nvim-mini/mini.diff"),
+  gh("nvim-mini/mini.clue"),
+  gh("JavaHello/spring-boot.nvim"),
 })
 
 require("mason").setup()
@@ -79,6 +83,8 @@ local tools = {
   "json-lsp",
   "yaml-language-server",
   "lua-language-server",
+  "vscode-spring-boot-tools",
+  "checkstyle",
   "prettier",
   "tree-sitter-cli",
 }
@@ -108,6 +114,28 @@ map("n", "<leader>/", pick.builtin.grep_live, { desc = "Sök i projektet" })
 map("n", "<leader>b", pick.builtin.buffers, { desc = "Buffertar" })
 map("n", "<leader>h", pick.builtin.help, { desc = "Hjälp" })
 map("n", "<leader>r", pick.builtin.resume, { desc = "Senaste sökningen" })
+
+local extra = require("mini.extra")
+extra.setup()
+map("n", "<leader>s", function()
+  extra.pickers.lsp({ scope = "workspace_symbol_live" })
+end, { desc = "Symboler i projektet" })
+map("n", "<leader>o", function()
+  extra.pickers.lsp({ scope = "document_symbol" })
+end, { desc = "Symboler i filen" })
+map("n", "<leader>R", function()
+  extra.pickers.lsp({ scope = "references" })
+end, { desc = "Referenser" })
+map("n", "<leader>x", function()
+  extra.pickers.diagnostic()
+end, { desc = "Diagnostik i projektet" })
+
+-- Git-ändringar i kanten ------------------------------------------------------
+
+-- gh/gH: stage:a/ångra ändring (gh också textobjekt), öh/äh: förra/nästa ändring
+local mdiff = require("mini.diff")
+mdiff.setup({ view = { style = "sign" } })
+map("n", "<leader>vo", mdiff.toggle_overlay, { desc = "Visa ändringar inline" })
 
 -- Filträd ---------------------------------------------------------------------
 
