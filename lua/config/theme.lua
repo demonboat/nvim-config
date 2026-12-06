@@ -1,6 +1,6 @@
 vim.pack.add({ "https://github.com/EdenEast/nightfox.nvim" })
 
--- IntelliJ-lik stil, samma som i dotfiles
+-- IntelliJ-like styling, same as in dotfiles
 require("nightfox").setup({
   options = {
     styles = {
@@ -20,7 +20,7 @@ require("nightfox").setup({
   },
 })
 
--- Senaste valet sparas så att det gäller nästa start också
+-- The last choice is saved so it applies on next start too
 local state_file = vim.fn.stdpath("state") .. "/background"
 
 local function apply(bg)
@@ -35,4 +35,4 @@ vim.keymap.set("n", "<leader>ut", function()
   local bg = vim.o.background == "light" and "dark" or "light"
   apply(bg)
   vim.fn.writefile({ bg }, state_file)
-end, { desc = "Växla ljust/mörkt tema" })
+end, { desc = "Toggle light/dark theme" })

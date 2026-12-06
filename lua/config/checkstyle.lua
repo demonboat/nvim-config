@@ -1,4 +1,4 @@
--- Kör checkstyle när en Java-fil sparas. Projektets egen config/checkstyle/checkstyle.xml går före java-style/.
+-- Runs checkstyle when a Java file is opened or saved. The project's config/checkstyle/checkstyle.xml wins over java-style/.
 local ns = vim.api.nvim_create_namespace("checkstyle")
 
 local severity = {

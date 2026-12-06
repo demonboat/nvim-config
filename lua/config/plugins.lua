@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
   gh("mason-org/mason.nvim"),
-  gh("neovim/nvim-lspconfig"), -- bara server-configs (lsp/*.lua), ingen setup behövs
+  gh("neovim/nvim-lspconfig"), -- only server configs (lsp/*.lua), no setup needed
   gh("mfussenegger/nvim-jdtls"),
   gh("mfussenegger/nvim-dap"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
@@ -50,7 +50,7 @@ local parsers = {
   "regex",
 }
 
--- tree-sitter-cli kommer från Mason. Är den inte installerad än körs detta igen när den är klar.
+-- tree-sitter-cli comes from Mason. If it isn't installed yet, this runs again when it is.
 function _G.install_parsers()
   if vim.fn.executable("tree-sitter") == 1 then
     require("nvim-treesitter").install(parsers)
@@ -66,7 +66,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Mason-paket -----------------------------------------------------------------
+-- Mason packages --------------------------------------------------------------
 
 local tools = {
   "jdtls",
@@ -109,35 +109,35 @@ local pick = require("mini.pick")
 pick.setup()
 
 local map = vim.keymap.set
-map("n", "<leader>f", pick.builtin.files, { desc = "Filer" })
-map("n", "<leader>/", pick.builtin.grep_live, { desc = "Sök i projektet" })
-map("n", "<leader>b", pick.builtin.buffers, { desc = "Buffertar" })
-map("n", "<leader>h", pick.builtin.help, { desc = "Hjälp" })
-map("n", "<leader>r", pick.builtin.resume, { desc = "Senaste sökningen" })
+map("n", "<leader>f", pick.builtin.files, { desc = "Files" })
+map("n", "<leader>/", pick.builtin.grep_live, { desc = "Search project" })
+map("n", "<leader>b", pick.builtin.buffers, { desc = "Buffers" })
+map("n", "<leader>h", pick.builtin.help, { desc = "Help" })
+map("n", "<leader>r", pick.builtin.resume, { desc = "Resume last search" })
 
 local extra = require("mini.extra")
 extra.setup()
 map("n", "<leader>s", function()
   extra.pickers.lsp({ scope = "workspace_symbol_live" })
-end, { desc = "Symboler i projektet" })
+end, { desc = "Project symbols" })
 map("n", "<leader>o", function()
   extra.pickers.lsp({ scope = "document_symbol" })
-end, { desc = "Symboler i filen" })
+end, { desc = "File symbols" })
 map("n", "<leader>R", function()
   extra.pickers.lsp({ scope = "references" })
-end, { desc = "Referenser" })
+end, { desc = "References" })
 map("n", "<leader>x", function()
   extra.pickers.diagnostic()
-end, { desc = "Diagnostik i projektet" })
+end, { desc = "Project diagnostics" })
 
--- Git-ändringar i kanten ------------------------------------------------------
+-- Git changes in the sign column ----------------------------------------------
 
--- gh/gH: stage:a/ångra ändring (gh också textobjekt), öh/äh: förra/nästa ändring
+-- gh/gH: stage/reset hunk (gh is also a textobject), öh/äh: previous/next hunk
 local mdiff = require("mini.diff")
 mdiff.setup({ view = { style = "sign" } })
-map("n", "<leader>vo", mdiff.toggle_overlay, { desc = "Visa ändringar inline" })
+map("n", "<leader>vo", mdiff.toggle_overlay, { desc = "Show changes inline" })
 
--- Filträd ---------------------------------------------------------------------
+-- File explorer ---------------------------------------------------------------
 
 local files = require("mini.files")
 files.setup({
@@ -150,7 +150,7 @@ files.setup({
 map("n", "-", function()
   local path = vim.api.nvim_buf_get_name(0)
   files.open(vim.uv.fs_stat(path) and path or nil)
-end, { desc = "Filträd vid aktuell fil" })
+end, { desc = "File explorer at current file" })
 map("n", "<leader>-", function()
   files.open(vim.fn.getcwd())
-end, { desc = "Filträd i projektroten" })
+end, { desc = "File explorer at project root" })

@@ -1,7 +1,7 @@
 local dap = require("dap")
 local widgets = require("dap.ui.widgets")
 
--- Startas med: ./gradlew bootRun --debug-jvm
+-- Start the app with: ./gradlew bootRun --debug-jvm
 dap.configurations.java = {
   {
     type = "java",
@@ -13,14 +13,14 @@ dap.configurations.java = {
 }
 
 local map = vim.keymap.set
-map("n", "<leader>db", dap.toggle_breakpoint, { desc = "Brytpunkt" })
-map("n", "<leader>dc", dap.continue, { desc = "Starta/fortsätt" })
-map("n", "<leader>do", dap.step_over, { desc = "Steg över" })
-map("n", "<leader>di", dap.step_into, { desc = "Steg in" })
-map("n", "<leader>du", dap.step_out, { desc = "Steg ut" })
+map("n", "<leader>db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
+map("n", "<leader>dc", dap.continue, { desc = "Start/continue" })
+map("n", "<leader>do", dap.step_over, { desc = "Step over" })
+map("n", "<leader>di", dap.step_into, { desc = "Step into" })
+map("n", "<leader>du", dap.step_out, { desc = "Step out" })
 map("n", "<leader>dr", dap.repl.toggle, { desc = "REPL" })
-map("n", "<leader>dq", dap.terminate, { desc = "Avsluta" })
-map("n", "<leader>dk", widgets.hover, { desc = "Värde under markören" })
+map("n", "<leader>dq", dap.terminate, { desc = "Terminate" })
+map("n", "<leader>dk", widgets.hover, { desc = "Value under cursor" })
 map("n", "<leader>ds", function()
   widgets.centered_float(widgets.scopes)
-end, { desc = "Variabler" })
+end, { desc = "Scopes" })

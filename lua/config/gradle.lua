@@ -4,7 +4,7 @@ local tasks =
 local function gradle(args)
   local root = vim.fs.root(0, { "gradlew", "settings.gradle", "settings.gradle.kts" })
   if not root then
-    vim.notify("Inget Gradle-projekt hittat", vim.log.levels.WARN)
+    vim.notify("No Gradle project found", vim.log.levels.WARN)
     return
   end
   local bin = vim.uv.fs_stat(vim.fs.joinpath(root, "gradlew")) and "./gradlew" or "gradle"

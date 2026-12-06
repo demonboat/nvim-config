@@ -1,4 +1,4 @@
--- Startar bara i projekt som faktiskt använder Spring Boot
+-- Only starts in projects that actually use Spring Boot
 require("spring_boot").setup({
   java_cmd = require("config.java").java_bin(),
   project_filter = function(root_dir)

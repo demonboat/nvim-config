@@ -12,7 +12,7 @@ local modes = {
   t = { "TERMINAL", "Type" },
 }
 
--- Lägesfärgen tas från temats grupper, med statuslinens bakgrund
+-- Mode colors come from the theme's groups, on the statusline background
 local function set_hl()
   local bg = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
   for _, m in pairs(modes) do
