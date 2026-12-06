@@ -23,6 +23,7 @@ One file per feature, loaded in order from `init.lua`. Removing a feature means 
 | `lua/config/theme.lua` | Theme and light/dark toggle |
 | `lua/config/treesitter.lua` | Parsers and highlighting |
 | `lua/config/lsp.lua` | Language servers, completion, LSP keys |
+| `lua/config/imports.lua` | `:FixImports` |
 | `lua/config/hover.lua` | Hover docs under the mouse, optionally under the cursor |
 | `lua/config/java.lua` + `ftplugin/java.lua` | jdtls, JDK discovery, Java keys |
 | `lua/config/spring.lua` | Spring Boot |
@@ -119,8 +120,9 @@ Leader is Space. Stock Vim is untouched.
 | Mouse | Rest on a symbol for hover docs, like IntelliJ and VS Code |
 | `K` `grn` `gra` `grr` `gri` `gO` | Built in: hover, rename, code action, references, implementation, symbols |
 | `<leader>cf` | Format (prettier for web files, otherwise LSP) |
+| `<leader>ci` | Fix imports: add missing, remove unused (also `:FixImports`) |
 | `<leader>e` `<leader>x` | Diagnostic under cursor, project diagnostics |
-| `<leader>jo` `jv` `jc` `jm` | Organize imports, extract variable/constant/method |
+| `<leader>jv` `jc` `jm` | Extract variable/constant/method |
 | `<leader>jt` `jn` | Test class, test nearest method |
 | `<leader>db` `dc` `do` `di` `du` | Breakpoint, start/continue, step over/into/out |
 | `<leader>dk` `ds` `dr` `dq` | Value, scopes, REPL, terminate |
