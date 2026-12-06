@@ -1,1 +1,61 @@
 # nvim-config
+
+Neovim-config för Java/Spring Boot (Gradle, flera JDK:er) och Angular, byggd för svenskt QWERTY på en ZSA Moonlander.
+
+Kräver Neovim 0.12+, git, en C-kompilator och Java 21+ (för att köra jdtls).
+
+```sh
+git clone https://github.com/demonboat/nvim-config ~/.config/nvim
+```
+
+Första starten installerar plugins via `vim.pack`, sedan språkservrar och verktyg via Mason, och sist treesitter-parsers. Starta om när Mason är klar (`:Mason` visar status).
+
+## Plugins
+
+| Plugin | Varför |
+|---|---|
+| mason.nvim | Installerar språkservrar och verktyg |
+| nvim-lspconfig | Färdiga server-configs, används via `vim.lsp.enable` |
+| nvim-jdtls | jdtls behöver mer än vanlig LSP |
+| nvim-dap | Debug och tester |
+| nvim-treesitter | Installerar parsers |
+| mini.pick | Sök filer och text |
+
+Uppdatera med `:lua vim.pack.update()`.
+
+## Java
+
+JDK:er hittas automatiskt i SDKMAN, mise, asdf, `~/.jdks`, `/usr/lib/jvm` och macOS JavaVirtualMachines, och skickas till jdtls som runtimes. `JAVA_HOME` blir standard om den är satt. Gradle-toolchains styr resten.
+
+Formatering använder `java-style/eclipse-formatter.xml` (profil `m3-java-formatter`).
+
+Debugga en Spring Boot-app: `./gradlew bootRun --debug-jvm`, sedan `<leader>dc` och välj Attach. `<leader>dc` listar också main-klasser som kan startas direkt.
+
+## Tangenter
+
+Leader är Space. Standard-Vim är orört.
+
+| Tangent | Gör |
+|---|---|
+| `ö` / `ä` | `[` / `]`, t.ex. `öd` `äd` diagnostik, `öq` `äq` quickfix |
+| `Ö` / `Ä` | `{` / `}` |
+| `å` / `Å` | `` ` `` / `^` |
+| `<leader>f` `/` `b` `h` `r` | Filer, sök, buffertar, hjälp, senaste sökning |
+| `gd` `gD` | Definition, deklaration |
+| `K` `grn` `gra` `grr` `gri` `gO` | Inbyggt: hover, byt namn, code action, referenser, implementation, symboler |
+| `<leader>cf` | Formatera (prettier för webb, annars LSP) |
+| `<leader>e` `<leader>x` | Diagnostik under markören, alla i quickfix |
+| `<leader>jo` `jv` `jc` `jm` | Organisera imports, extrahera variabel/konstant/metod |
+| `<leader>jt` `jn` | Testa klass, testa närmaste metod |
+| `<leader>db` `dc` `do` `di` `du` | Brytpunkt, starta/fortsätt, steg över/in/ut |
+| `<leader>dk` `ds` `dr` `dq` | Värde, variabler, REPL, avsluta |
+| `<leader>gr` `gb` `gt` | Gradle bootRun, build, test (`:Gradle <task>` för resten) |
+
+## Moonlander
+
+Ändringar i Oryx som configen är tänkt för, minst först:
+
+1. Lager 1: `KC_BSLS` blir `SE_BSLS` (skriver annars `'`), och `4` läggs på J-platsen.
+2. Höger tumme: Tab blir `MO(1)`. J och K blir vanliga `KC_J`/`KC_K` så att de kan hållas inne.
+3. Vänster kant, Q-raden (tom idag): Esc, eventuellt `LCTL_T(KC_ESC)`.
+4. Senare: Mac-läge som eget lager i stället för J/K-uppdelningen.
