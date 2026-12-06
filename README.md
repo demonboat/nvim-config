@@ -22,6 +22,7 @@ Första starten installerar plugins via `vim.pack`, sedan språkservrar och verk
 | mini.pick | Sök filer och text |
 | mini.files | Filträd |
 | codediff.nvim | Diffar i VSCode-stil, ärver färgerna från temat |
+| claudecode.nvim | Claude Code i Neovim: ser markeringar och öppna filer, visar ändringar som diffar |
 | nightfox.nvim | Tema: dayfox (ljust) och nightfox (mörkt), växla med `<leader>ut` |
 
 I diffen: `öc`/`äc` förra/nästa ändring, `öf`/`äf` förra/nästa fil, `-` stage/unstage, `t` sida vid sida eller inline, `q` stäng, `g?` alla tangenter.
@@ -59,6 +60,10 @@ Leader är Space. Standard-Vim är orört.
 | `<leader>dk` `ds` `dr` `dq` | Värde, variabler, REPL, avsluta |
 | `<leader>vv` `vs` `vm` | Diff: ändringar, stage:ade, mot main (`:CodeDiff <rev>` för resten) |
 | `<leader>vh` | Historik för filen, eller för markerade rader i visual |
+| `<leader>ac` `af` | Claude av/på, fokusera |
+| `<leader>ar` `aC` | Återuppta session, fortsätt senaste |
+| `<leader>ab` / `<leader>as` | Lägg till filen / skicka markering (i filträdet: lägg till filen) |
+| `<leader>aa` `ad` | Godkänn/avvisa Claudes ändring |
 | `<leader>gr` `gb` `gt` | Gradle bootRun, build, test (`:Gradle <task>` för resten) |
 
 ## Moonlander
