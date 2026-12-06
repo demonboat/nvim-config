@@ -21,6 +21,7 @@ Första starten installerar plugins via `vim.pack`, sedan språkservrar och verk
 | nvim-treesitter | Installerar parsers |
 | mini.pick | Sök filer och text |
 | mini.files | Filträd |
+| nightfox.nvim | Tema: dayfox (ljust) eller nightfox (mörkt), styrs av `background` i options.lua |
 
 I filträdet: `j`/`k` upp/ner, `l` in i mapp, `Enter` öppna fil och stäng, `h` ut en nivå, `q` stäng. Skapa, byt namn och ta bort genom att redigera raderna som text, och spara med `=`. `g?` visar alla tangenter.
 
