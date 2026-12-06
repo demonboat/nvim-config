@@ -21,7 +21,10 @@ Första starten installerar plugins via `vim.pack`, sedan språkservrar och verk
 | nvim-treesitter | Installerar parsers |
 | mini.pick | Sök filer och text |
 | mini.files | Filträd |
+| codediff.nvim | Diffar i VSCode-stil, ärver färgerna från temat |
 | nightfox.nvim | Tema: dayfox (ljust) och nightfox (mörkt), växla med `<leader>ut` |
+
+I diffen: `öc`/`äc` förra/nästa ändring, `öf`/`äf` förra/nästa fil, `-` stage/unstage, `t` sida vid sida eller inline, `q` stäng, `g?` alla tangenter.
 
 I filträdet: `j`/`k` upp/ner, `l` in i mapp, `Enter` öppna fil och stäng, `h` ut en nivå, `q` stäng. Skapa, byt namn och ta bort genom att redigera raderna som text, och spara med `=`. `g?` visar alla tangenter.
 
@@ -54,6 +57,8 @@ Leader är Space. Standard-Vim är orört.
 | `<leader>jt` `jn` | Testa klass, testa närmaste metod |
 | `<leader>db` `dc` `do` `di` `du` | Brytpunkt, starta/fortsätt, steg över/in/ut |
 | `<leader>dk` `ds` `dr` `dq` | Värde, variabler, REPL, avsluta |
+| `<leader>vv` `vs` `vm` | Diff: ändringar, stage:ade, mot main (`:CodeDiff <rev>` för resten) |
+| `<leader>vh` | Historik för filen, eller för markerade rader i visual |
 | `<leader>gr` `gb` `gt` | Gradle bootRun, build, test (`:Gradle <task>` för resten) |
 
 ## Moonlander
