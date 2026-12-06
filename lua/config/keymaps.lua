@@ -23,6 +23,5 @@ map("x", "<", "<gv")
 map("x", ">", ">gv")
 
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Diagnostik under markören" })
-map("n", "<leader>x", vim.diagnostic.setqflist, { desc = "Alla diagnostiker i quickfix" })
 
 map("t", "<Esc><Esc>", [[<C-\><C-n>]])

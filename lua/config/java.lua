@@ -70,7 +70,14 @@ local function runtimes(jdks)
 end
 
 -- jdtls kräver Java 21+ för att köra.
-local function jdtls_java(jdks)
+local jdks
+
+function M.java_bin()
+  jdks = jdks or find_jdks()
+  return M.jdtls_java(jdks)
+end
+
+function M.jdtls_java(jdks)
   local best
   for major in pairs(jdks) do
     if major >= 21 and (not best or major > best) then
@@ -93,6 +100,7 @@ local function bundles()
       table.insert(list, jar)
     end
   end
+  vim.list_extend(list, require("spring_boot").java_extensions())
   return list
 end
 
@@ -106,8 +114,6 @@ local function config_dir()
   end
   return mason("jdtls/config_mac")
 end
-
-local jdks
 
 function M.start()
   local launcher = vim.fn.glob(mason("jdtls/plugins/org.eclipse.equinox.launcher_*.jar"), true, true)[1]
@@ -135,7 +141,7 @@ function M.start()
 
   jdtls.start_or_attach({
     cmd = {
-      jdtls_java(jdks),
+      M.jdtls_java(jdks),
       "-Declipse.application=org.eclipse.jdt.ls.core.id1",
       "-Dosgi.bundles.defaultStartLevel=4",
       "-Declipse.product=org.eclipse.jdt.ls.core.product",
