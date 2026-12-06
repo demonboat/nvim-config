@@ -47,6 +47,10 @@ Spring Boot-servern startar bara i projekt som har Spring Boot i bygget.
 
 Debugga en Spring Boot-app: `./gradlew bootRun --debug-jvm`, sedan `<leader>dc` och välj Attach. `<leader>dc` listar också main-klasser som kan startas direkt.
 
+## Statusline
+
+Egen, i `lua/config/statusline.lua`: läge, fil, git-branch och ändrade rader till vänster, LSP-progress, diagnostik, språkservrar, filtyp och position till höger.
+
 ## Tangenter
 
 Leader är Space. Standard-Vim är orört.
