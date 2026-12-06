@@ -1,5 +1,3 @@
-vim.pack.add({ "https://github.com/EdenEast/nightfox.nvim" })
-
 -- IntelliJ-like styling, same as in dotfiles
 require("nightfox").setup({
   options = {
